@@ -119,7 +119,7 @@ When a new slide brings a new term, add a band and add the term here.
 |---|---|
 | 1 | Title |
 | 2–12 | Part 1, The Google Flu case: opener, the 2009 spread map (animated, dots sized by the cases of each state), the CDC and its tracking (pipeline diagram), the problems, the change of axis (lead-time diagram), what Google did, the Nature 2009 figure, the missed first wave of 2009, the 2014 failure, three lessons (with three pictograms), big data in three dimensions |
-| 13–26 | Part 2, My PhD work: opener, 94% under-reporting, design diagram, method 1 (search analytics), method 2 (ROR), results (popularity, words, forest plot, two line charts from real data, scatter), four-drug table, Twitter in one slide, limits |
+| 13–26 | Part 2, My PhD work: opener, 94% under-reporting, design diagram, method 1 (search analytics), method 2 (ROR), results (popularity, words, forest plot, two line charts from real data, scatter), four-drug table, Twitter in one slide, limits (with the signal process diagram) |
 | 27–36 | Part 3, What is happening today: opener, models timeline, SMM4H ladder, reviews, GLP-1 example, X API 2023, regulators, EU law, six traps, ethics |
 | 37–40 | Five messages, sources (2 slides), thanks |
 
@@ -169,10 +169,10 @@ Order of the code:
 3. Chart functions: `hbar`, `grouped`, `forest`, `lines`, `scatter`, `waffle`,
    `timeline` (the day-axis diagrams of slides 4 and 6; `opts.H` sets the
    height), `map2009` (the spread map of slide 3), `lessons` (the pictograms
-   of slide 11).
+   of slide 11), `limits` (the signal process of slide 26).
 4. One call per chart container: `c-map`, `c-cdc`, `c-lead`, `c-waffle`,
    `c-sps`, `c-freq`, `c-forest`, `c-lines-google`, `c-lines-faers`, `c-scatter`,
-   `c-twitter`, `c-ladder`, `c-lessons`.
+   `c-twitter`, `c-ladder`, `c-lessons`, `c-limits`.
 
 The map uses `const US = {...}` (131 KB): the paths of the 51 states and the
 nation outline, simplified. Source: us-atlas `states-albers-10m.json` (public

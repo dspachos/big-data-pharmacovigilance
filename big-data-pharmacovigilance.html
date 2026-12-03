@@ -519,8 +519,9 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
     <div class="card top t-red step" style="--d:.25s"><h3>Confounders</h3><p>Comorbidity and concomitant drugs are invisible in the data.</p></div>
     <div class="card top t-slate step" style="--d:.5s"><h3>Small countries</h3><p>Google returns no data below a volume threshold. Greece is below it.</p></div>
   </div>
+  <div class="chart" id="c-limits" style="height:320px;margin-top:24px"></div>
   <p class="src">Discussion and limitations in Spachos D et al. Health Informatics Journal 2020; Spachos D. PhD thesis, Aristotle University of Thessaloniki, 2020, chapters 4 and 7.</p>
-  <div class="notes">Be honest about the limits. The strength of the work is the triangulation of two independent domains, not any single number. The volume threshold also means that the method works only for large countries, which is a problem for equity.</div>
+  <div class="notes">The diagram shows the signal process and the point where this work stops: it produces a signal, and the next three steps belong to clinicians and regulators. Be honest about the limits. The strength of the work is the triangulation of two independent domains, not any single number. The volume threshold also means that the method works only for large countries, which is a problem for equity.</div>
 </section>
 
 <!-- 22 PART 3 -->
@@ -977,6 +978,7 @@ hbar(document.getElementById('c-ladder'),{W:620,H:440,L:230,R:110,T:40,max:1,ite
   {label:'2 · Which words?',sub:'span extraction',value:0.39,display:'F1 0.39',color:C.amber},
   {label:'3 · Which MedDRA term?',sub:'normalization',value:0.54,display:'F1 0.54',color:C.slate}],axis:[0,0.25,0.5,0.75,1]});
 lessons(document.getElementById('c-lessons'));
+limits(document.getElementById('c-limits'));
 
 /* slide 11: three pictograms under the lesson cards, one per column */
 function tube(g,tx,level,color,soft,dash){
@@ -1041,6 +1043,40 @@ function lessons(host){
     txt(g,cx,352,caps[i][0],'lbl',{'text-anchor':'middle',style:'font-size:20px'});
     txt(g,cx,378,caps[i][1],'cap',{'text-anchor':'middle',style:'font-size:16px'});
   });
+}
+
+/* slide 26: the signal process, with the point where the thesis stops */
+function limits(host){
+  const W=1408,H=320,s=svgIn(host,W,H);
+  const bw=240,gap=44,bh=140,y=56,x0=(W-(5*bw+4*gap))/2;
+  const gray='#94a3b8';
+  const steps=[
+    {t:'Two data domains',sub:'searches and reports',c:C.teal,soft:'#f0fdfa'},
+    {t:'Signal',sub:'a hypothesis of abuse',c:C.amber,soft:'#fffbeb'},
+    {t:'Case review',sub:'clinicians read the reports',c:gray,dash:true},
+    {t:'Causality',sub:'other drugs, diseases, doses',c:gray,dash:true},
+    {t:'Regulatory action',sub:'label change, restriction',c:gray,dash:true}];
+  function bx(i){return x0+i*(bw+gap);}
+  steps.forEach(function(o,i){
+    const g=el('g',{'class':'step',style:'--d:'+(0.3+i*0.2).toFixed(1)+'s'},s);
+    el('rect',{x:bx(i),y:y,width:bw,height:bh,rx:16,fill:o.soft||'#fff',stroke:o.c,'stroke-width':3,'stroke-dasharray':o.dash?'9 7':'none'},g);
+    txt(g,bx(i)+bw/2,y+58,o.t,'lbl',{'text-anchor':'middle',style:'font-size:22px;fill:'+(o.dash?C.ink:o.c)});
+    txt(g,bx(i)+bw/2,y+94,o.sub,'cap',{'text-anchor':'middle',style:'font-size:16px'});
+    if(i<4){const ax=bx(i)+bw+8,ax2=bx(i+1)-8,ay=y+bh/2;
+      const g2=el('g',{'class':'step',style:'--d:'+(0.4+i*0.2).toFixed(1)+'s'},s);
+      el('line',{x1:ax,x2:ax2-10,y1:ay,y2:ay,stroke:gray,'stroke-width':3,'stroke-dasharray':i===1?'6 6':'none'},g2);
+      el('path',{d:'M '+ax2+' '+ay+' l -11 -7 l 0 14 z',fill:gray},g2);}
+  });
+  const lx=(bx(1)+bw+bx(2))/2;
+  const gl=el('g',{'class':'step',style:'--d:1.3s'},s);
+  el('line',{x1:lx,x2:lx,y1:22,y2:y+bh+10,stroke:C.red,'stroke-width':2.5,'stroke-dasharray':'4 5'},gl);
+  txt(gl,lx,16,'the thesis stops here','cap',{'text-anchor':'middle',style:'font-size:16px;fill:'+C.red});
+  function bracket(from,to,label,color,delay){const by=222;const g=el('g',{'class':'step',style:'--d:'+delay+'s'},s);
+    el('path',{d:'M '+from+' '+(by-8)+' V '+by+' H '+to+' V '+(by-8),stroke:color,'stroke-width':2.5,fill:'none'},g);
+    txt(g,(from+to)/2,by+30,label,'lbl',{'text-anchor':'middle',style:'font-size:18px;fill:'+color});}
+  bracket(bx(0),bx(1)+bw,'what the thesis did',C.teal,'1.3s');
+  bracket(bx(2),bx(4)+bw,'what the thesis could not do',C.red,'1.5s');
+  txt(s,W/2,296,'The thesis produces the first two steps. The next three need clinicians and regulators.','lbl step',{'text-anchor':'middle',style:'font-size:20px;fill:'+C.muted+';--d:1.7s'});
 }
 
 /* ---------- engine ---------- */
