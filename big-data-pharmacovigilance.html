@@ -75,7 +75,7 @@ svg .bar{transform:scaleY(0);transform-box:fill-box;transform-origin:50% 100%;tr
 svg .hbar{transform:scaleX(0);transform-box:fill-box;transform-origin:0% 50%;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 svg .vlabel{opacity:0;transition:opacity .35s ease}
 svg path.line{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 1.8s ease-out}
-svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:center;transition:opacity .3s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:center;transition:opacity .3s ease,transform .45s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
 .slide.active .bar{transform:scaleY(1)} .slide.active .hbar{transform:scaleX(1)} .slide.active .vlabel{opacity:1}
 .slide.active path.line{stroke-dashoffset:0} .slide.active .pt{opacity:1;transform:scale(1)}
 #c-map.w2 circle.pt{fill:#d97706}
@@ -185,7 +185,7 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
       <div class="card top t-red step" style="margin-top:12px;--d:.8s"><div class="kpi red" style="font-size:48px">12,469</div><div class="kpi-label">deaths</div></div>
     </div>
   </div>
-  <p class="src">Each dot is a state on the day of its first confirmed case. CDC, 2009 H1N1 Pandemic Timeline (first case in California, 15 April 2009; all 50 states by 19 June 2009). First-case dates by state: CDC H1N1 daily updates, April to June 2009. Totals: Shrestha SS et al. Clin Infect Dis 2011;52(S1):S75–S82. Second wave: Brammer L et al. Clin Infect Dis 2010 (48 states with widespread activity in the weeks ending 24 and 31 October 2009).</p>
+  <p class="src">Each dot is a state, on the day of its first confirmed case (CDC daily updates, April to June 2009; first case in California, 15 April 2009, all 50 states by 19 June 2009). Dot size: confirmed and probable cases on 24 July 2009, the last CDC count of individual cases (43,771). Totals: Shrestha SS et al. Clin Infect Dis 2011;52(S1):S75–S82. Second wave: Brammer L et al. Clin Infect Dis 2010.</p>
   <div class="notes">Let the animation run. Each dot is one state at the day of its first confirmed case. The first case is in California on 15 April. Texas follows on 23 April, New York on 26 April with a school outbreak in Queens. By 5 May the virus is in more than 40 states. On 11 June the WHO declares the pandemic. West Virginia is the last state, on 2 June by the daily updates. The CDC totals for the year: about 61 million cases, 274,000 hospitalizations and 12,500 deaths. The second phase of the animation is the second wave of October 2009, when 48 states reported widespread activity in the same week.</div>
 </section>
 
@@ -904,10 +904,16 @@ function map2009(host){
   el('path',{d:US.nation,fill:'#eef2f7',stroke:'#94a3b8','stroke-width':1.4,'stroke-linejoin':'round'},s);
   US.states.forEach(function(st){el('path',{d:st.d,fill:'#eef2f7',stroke:'#fff','stroke-width':1,'stroke-linejoin':'round'},s);});
   const dots=US.states.filter(function(st){return D[st.name]!==undefined;}).map(function(st){return {st:st,day:D[st.name]};}).sort(function a(a,b){return a.day-b.day;});
-  dots.forEach(function(o){el('circle',{cx:o.st.cx,cy:o.st.cy,r:7,fill:C.teal,'fill-opacity':.92,'class':'pt',style:'--d:'+(0.6+o.day*0.07).toFixed(2)+'s'},s);});
+  /* Confirmed and probable cases by state on 24 July 2009: the last day the CDC counted single cases. Dot area follows the count. */
+  const K={'Alabama':477,'Alaska':272,'Arizona':947,'Arkansas':131,'California':3161,'Colorado':171,'Connecticut':1713,'Delaware':381,'District of Columbia':45,'Florida':2915,'Georgia':222,'Hawaii':1424,'Idaho':166,'Illinois':3404,'Indiana':291,'Iowa':165,'Kansas':204,'Kentucky':143,'Louisiana':232,'Maine':145,'Maryland':766,'Massachusetts':1370,'Michigan':515,'Minnesota':670,'Mississippi':252,'Missouri':76,'Montana':94,'Nebraska':313,'Nevada':467,'New Hampshire':247,'New Jersey':1414,'New Mexico':232,'New York':2738,'North Carolina':483,'North Dakota':63,'Ohio':188,'Oklahoma':189,'Oregon':524,'Pennsylvania':1960,'Rhode Island':192,'South Carolina':244,'South Dakota':45,'Tennessee':283,'Texas':5151,'Utah':988,'Vermont':59,'Virginia':327,'Washington':658,'West Virginia':243,'Wisconsin':6222,'Wyoming':111};
+  const kMax=Math.max.apply(null,Object.keys(K).map(function(k){return K[k];}));
+  function rad(v){return 5.5+11*Math.sqrt(v/kMax);}
+  dots.forEach(function(o){el('circle',{cx:o.st.cx,cy:o.st.cy,r:rad(K[o.st.name]||45).toFixed(1),fill:C.teal,'fill-opacity':.9,stroke:'#fff','stroke-width':1.2,'class':'pt',style:'--d:'+(0.6+o.day*0.07).toFixed(2)+'s'},s);});
   const g=el('g',{},s);
   const date=txt(g,800,440,'June 2009','lbl',{style:'font-size:30px;font-weight:800;fill:'+C.ink});
   const cnt=txt(g,800,468,'50 states and DC','lbl',{style:'font-size:19px;fill:'+C.muted});
+  let lx=372;txt(g,lx,522,'Dot size: confirmed and probable cases by state, 24 July 2009','cap',{style:'font-size:15px;fill:'+C.muted});
+  [[100,'100'],[1000,'1,000'],[6000,'6,000']].forEach(function(m){const r=rad(m[0]);el('circle',{cx:lx+r,cy:558-r,r:r.toFixed(1),fill:C.teal,'fill-opacity':.9,stroke:'#fff','stroke-width':1.2},g);lx+=2*r+8;txt(g,lx,554,m[1]+' cases','ax');lx+=m[1].length*9+44;});
   const T=630,L=20,R=955,days=199;function X(d){return L+d/days*(R-L);}
   el('line',{x1:L,x2:R,y1:T,y2:T,stroke:'#cbd5e1','stroke-width':2},g);
   [[0,'Apr 15'],[42,'May 27'],[65,'Jun 19'],[199,'Oct 31']].forEach(function(m){el('line',{x1:X(m[0]),x2:X(m[0]),y1:T-6,y2:T+6,stroke:'#94a3b8'},g);txt(g,X(m[0]),T+22,m[1],'ax',{'text-anchor':'middle'});});
