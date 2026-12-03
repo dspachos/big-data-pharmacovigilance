@@ -15,6 +15,10 @@ The new lecture is `big-data-pharmacovigilance.html` (40 slides, version 3).
 It keeps the PhD results of the old lecture and adds the field from 2020 to
 2026.
 
+The skill `.agents/skills/lecture-deck/SKILL.md` has the component catalog,
+the chart signatures, and the list of the terms already defined. Load it when
+you edit the deck.
+
 The owner asked for the lecture first as one standalone HTML file. Other
 formats (PDF, maybe PPTX) may follow later.
 
@@ -79,6 +83,11 @@ need it; the session copy in `/tmp` is gone.
 - **Slide text follows the owner's writing rules**: short sentences, plain
   English, active voice, no idioms. Every slide has a one-line source
   (`<p class="src">`), except the two source slides.
+- **Definitions use one component.** `<div class="def"><p>...</p></div>`, with
+  `.def.bottom` for the band at the bottom of the slide and `.def.quote` for a
+  quoted definition. Every abbreviation gets a definition at its first use on
+  a slide. Expand a short form inline when it sits inside a sentence. Author
+  initials and journal names in a citation need no definition.
 - **Facts come from sources read in the session.** The Part 3 facts were
   researched on 2 December 2026. Re-check the fast-moving items (FDA, EMA, EU
   law, X API prices) before a later delivery.
@@ -88,7 +97,7 @@ need it; the session copy in `/tmp` is gone.
 | Slides | Content |
 |---|---|
 | 1 | Title |
-| 2–12 | Part 1, The Google Flu case: opener, the 2009 spread map (animated), the CDC and its tracking (pipeline diagram), the problems, the change of axis (lead-time diagram), what Google did, the Nature 2009 figure, the missed first wave of 2009, the 2014 failure, three lessons, big data in three dimensions |
+| 2–12 | Part 1, The Google Flu case: opener, the 2009 spread map (animated, dots sized by the cases of each state), the CDC and its tracking (pipeline diagram), the problems, the change of axis (lead-time diagram), what Google did, the Nature 2009 figure, the missed first wave of 2009, the 2014 failure, three lessons (with three pictograms), big data in three dimensions |
 | 13–26 | Part 2, My PhD work: opener, 94% under-reporting, design diagram, method 1 (search analytics), method 2 (ROR), results (popularity, words, forest plot, two line charts from real data, scatter), three-drug table, Twitter in one slide, limits |
 | 27–36 | Part 3, What is happening today: opener, models timeline, SMM4H ladder, reviews, GLP-1 example, X API 2023, regulators, EU law, six traps, ethics |
 | 37–40 | Five messages, sources (2 slides), thanks |
@@ -137,18 +146,22 @@ Order of the code:
    C = clonazepam, M = mirtazapine, E = escitalopram.
 2. Helpers: `el`, `txt`, `svgIn`, `legend`.
 3. Chart functions: `hbar`, `grouped`, `forest`, `lines`, `scatter`, `waffle`,
-   `timeline` (the day-axis diagrams of slides 4 and 6), `map2009` (the spread
-   map of slide 3).
+   `timeline` (the day-axis diagrams of slides 4 and 6; `opts.H` sets the
+   height), `map2009` (the spread map of slide 3), `lessons` (the pictograms
+   of slide 11).
 4. One call per chart container: `c-map`, `c-cdc`, `c-lead`, `c-waffle`,
    `c-sps`, `c-freq`, `c-forest`, `c-lines-google`, `c-lines-faers`, `c-scatter`,
-   `c-twitter`, `c-ladder`.
+   `c-twitter`, `c-ladder`, `c-lessons`.
 
 The map uses `const US = {...}` (131 KB): the paths of the 51 states and the
 nation outline, simplified. Source: us-atlas `states-albers-10m.json` (public
  domain, TopoJSON), decoded to SVG paths with a short Python script in the
 session. The dots sit on the centroid of the largest polygon of each state.
 The first-case dates by state are in the object `D` inside `map2009` (days after
-15 April 2009, from the CDC daily updates).
+15 April 2009, from the CDC daily updates). The case counts by state are in
+the object `K` (confirmed and probable cases on 24 July 2009, the last CDC
+ count of individual cases). The dot area follows the count, through `rad`.
+The legend under Texas shows the scale.
 
 A chart with a script-driven animation gets `data-anim="name"` and an object
 with `play()` and `reset()` in `el._anim`. The engine calls `runAnims` in `go()`.
@@ -177,7 +190,12 @@ class `active`: bars grow, lines draw, points pop.
 - **Add a slide**: copy one `<section>`, give it a new `id` and a
   `data-section`, place it, add `notes` and `src`.
 - **Add a chart**: add a container, add one chart call, use the colors of `C`
-  so the meaning stays the same.
+  so the meaning stays the same. Points that appear in a reading order use
+  `svg .pt` with a `--d` delay. Keep one rate for one diagram (the map uses
+  0.07 seconds per day).
+- **Add a definition or an abbreviation**: use `.def`. Put the band at the
+  bottom (`.def.bottom`) when the lower half is free, else in the flow. Check
+  the space in the print PDF first.
 - **Change the map dates**: edit the object `D` in `map2009`. The days are
   counted from 15 April 2009. The animation speed is the `0.07` seconds per day
   in the dot delays.
