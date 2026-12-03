@@ -100,6 +100,7 @@ Terms already defined, in order of the deck:
 | 17 | ROR, signal |
 | 18 | p, the p-value |
 | 22, 29 | MedDRA |
+| 24 | Google score, correlation (the columns of the table) |
 | 28 | BERT, RoBERTa, GPT-4, F1 |
 | 29 | SMM4H |
 | 31 | GLP-1, AI |
@@ -118,7 +119,7 @@ When a new slide brings a new term, add a band and add the term here.
 |---|---|
 | 1 | Title |
 | 2–12 | Part 1, The Google Flu case: opener, the 2009 spread map (animated, dots sized by the cases of each state), the CDC and its tracking (pipeline diagram), the problems, the change of axis (lead-time diagram), what Google did, the Nature 2009 figure, the missed first wave of 2009, the 2014 failure, three lessons (with three pictograms), big data in three dimensions |
-| 13–26 | Part 2, My PhD work: opener, 94% under-reporting, design diagram, method 1 (search analytics), method 2 (ROR), results (popularity, words, forest plot, two line charts from real data, scatter), three-drug table, Twitter in one slide, limits |
+| 13–26 | Part 2, My PhD work: opener, 94% under-reporting, design diagram, method 1 (search analytics), method 2 (ROR), results (popularity, words, forest plot, two line charts from real data, scatter), four-drug table, Twitter in one slide, limits |
 | 27–36 | Part 3, What is happening today: opener, models timeline, SMM4H ladder, reviews, GLP-1 example, X API 2023, regulators, EU law, six traps, ethics |
 | 37–40 | Five messages, sources (2 slides), thanks |
 
