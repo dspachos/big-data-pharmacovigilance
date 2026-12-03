@@ -53,7 +53,7 @@ These rules come from the owner. Keep them.
 | `big-data-pharmacovigilance.html` | The new lecture. One file, no external libraries, works offline. |
 | `index.html` | Redirects to the deck. Entry point for GitHub Pages. |
 | `README.md` | The public description: what the lecture is, the keys, the sources. |
-| `.agents/skills/lecture-deck/` | The general skill for this kind of deck, with `assets/template.html`. A copy lives in `~/.agents/skills/lecture-deck/`. |
+| `.agents/skills/lecture-deck/` | The general skill for this kind of deck, with `assets/template.html`. Project-local only. |
 | `AGENTS.md` | This file. |
 
 ## Where the source material lives
@@ -289,10 +289,9 @@ Run these checks after every change.
 - The dot sizes on slide 3 come from the CDC table of 24 July 2009. The CDC
   writes that state health departments reported different totals; the map
   keeps the CDC table for one consistent source.
-- The skill exists in three copies with one name: `~/.agents/skills/`, this
-  repository, and `ai-agents-pharmacovigilance`. Pi prints a duplicate-name
-  warning in a project that has both the user copy and a project copy, and
-  loads one of them. Edit one copy and copy it to the other two.
+- The skill is project-local by the owner's decision: no copy in
+  `~/.agents/skills/`. A second copy lives in `ai-agents-pharmacovigilance`.
+  Edit the copy here and copy it there, so the two do not drift apart.
 - `.pi/` holds local taskplane state and is not tracked. Decide to ignore it
   or to commit it.
 - If the owner wants a Greek version, keep the English file as the master.
