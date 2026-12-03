@@ -88,6 +88,26 @@ need it; the session copy in `/tmp` is gone.
   quoted definition. Every abbreviation gets a definition at its first use on
   a slide. Expand a short form inline when it sits inside a sentence. Author
   initials and journal names in a citation need no definition.
+
+Terms already defined, in order of the deck:
+
+| Slide | Term |
+|---|---|
+| 4 | H1N1, CDC, ILINet, FluView |
+| 9 | r, the Pearson correlation |
+| 12 | big data (quote), FDA, VigiBase |
+| 15 | FAERS |
+| 17 | ROR, signal |
+| 18 | p, the p-value |
+| 22, 29 | MedDRA |
+| 28 | BERT, RoBERTa, GPT-4, F1 |
+| 29 | SMM4H |
+| 31 | GLP-1, AI |
+| 32 | API |
+| 33 | EMA, EudraVigilance, AEMS, InfoViP |
+| 34 | EU, AI Act |
+
+When a new slide brings a new term, add a band and add the term here.
 - **Facts come from sources read in the session.** The Part 3 facts were
   researched on 2 December 2026. Re-check the fast-moving items (FDA, EMA, EU
   law, X API prices) before a later delivery.

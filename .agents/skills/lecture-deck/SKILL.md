@@ -1,70 +1,95 @@
 ---
 name: lecture-deck
-description: Edit the lecture deck big-data-pharmacovigilance.html (Big Data in Pharmacovigilance). Use when a task changes a slide, adds a definition or a chart, works on the 2009 map or the speaker notes, or asks how the deck's HTML, CSS and script fit together. Covers the component catalog, the chart functions, the owner's rules, and the checks to run after a change.
+description: Build or edit a lecture deck that is one standalone HTML file with a small custom engine (fixed 1600x900 slides scaled to the window, SVG charts drawn by script, speaker notes, overview grid, print to PDF one slide per page, no external libraries). Use when a task adds or changes slides, charts, definition bands, speaker notes, or sources in such a deck, when a new deck must start from the template, or when a question is about the deck's HTML, CSS or script conventions.
 ---
 
-# Lecture deck
+# Lecture deck in one HTML file
 
-The deck is one file, `big-data-pharmacovigilance.html`, in the repository root.
-`AGENTS.md` at the root explains the project, the owner's rules, and the
-checks. Read it first. This skill adds the parts you need while you edit:
-the components, the chart functions, and the way to add a definition.
+A lecture deck here is one HTML file. It has no external libraries and it
+works offline. A small engine inside the file changes the slides, scales the
+stage to the window, shows the speaker notes, builds the overview grid, and
+prints one slide per page. The script draws the charts as SVG from data
+inside the file.
+
+This skill is general. The project's `AGENTS.md` holds the project part: the
+slide list, the terms already defined, the data constants, and the sources.
+
+## Start a new deck
+
+Copy `assets/template.html` from this skill directory into the project. It
+has the styles, the engine, the generic chart functions, and four example
+slides: title, cards with a definition, a chart, thanks. Rename the file,
+then follow the steps below.
 
 ## File anatomy
 
 | Part | Where | What |
 |---|---|---|
-| Styles | the last `<style>` | colors in `:root`, components, print rules |
-| Slides | `<div class="stage" id="stage">` | 40 `<section class="slide">` |
-| Script | the last `<script>` | data, helpers, chart functions, the engine |
+| Head | `<title>`, one `<style>` | title, colors in `:root`, components, print rules |
+| Slides | `<div class="stage" id="stage">` | one `<section class="slide">` per slide |
+| Engine markup | after the stage | the bottom bar, the notes panel, the overview, the help, the toast |
+| Script | the last `<script>` | data, helpers, chart functions, the chart calls, the engine |
 
-The script ends with the engine (`go`, `next`, `fit`, `buildOverview`). Put a
-new chart function before the comment `/* ---------- engine ---------- */`
-and its call next to the other calls, after `lessons(...)`.
+Keep the chart functions before the comment `/* ---------- engine ---------- */`.
+Keep one call per chart container before the engine. Do not change the engine
+for content.
 
 ## Slide recipe
 
 ```html
-<section class="slide" id="s41" data-section="Part 3 · Evidence">
-  <div class="kicker">Part 3 · Evidence</div>
+<section class="slide" id="s12" data-section="Part 2 · Name of the part">
+  <div class="kicker">Part 2 · Name of the part</div>
   <h2>The message of the slide, as a sentence</h2>
-  <div class="chart" id="c-new" style="height:400px"></div>
+  <div class="chart" id="c-name" style="height:400px"></div>
   <div class="def bottom"><p>Definition of the key term.</p></div>
   <p class="src">Source, one line.</p>
   <div class="notes">Speaker notes with the details.</div>
 </section>
 ```
 
+- `data-section` is shown in the bottom bar. Copy it into the kicker.
+- The `id` order must match the visual order. The engine counts the sections.
+- Add the class `dark` for a navy background: title, part openers, messages,
+  thanks.
+- `#/12` in the URL opens slide 12.
+
 ## Components
 
 | Class | Use | Rules |
 |---|---|---|
-| `.kicker` | part name above the title | copy `data-section` |
-| `h2` | the message, one sentence | 46 px, max 1400 px |
-| `.card.top` | a term with one or two lines | add `t-amber`, `t-slate` or `t-red` for the top border only |
+| `.kicker` | part name above the title | uppercase, teal |
+| `h2` | the message, one sentence | 46 px, max 1400 px wide |
+| `.lead` | the subtitle on dark slides | |
+| `.card.top` | a term with one or two lines | `t-amber`, `t-slate`, `t-red` set the top border only |
 | `.card h3`, `.card p` | term, then text | 28 px and 21 px |
+| `.card.soft` | a quiet card for a number and a sentence | |
 | `.kpi`, `.kpi.sm` | a large number | add `amber`, `slate` or `red` for the text color |
-| `.kpi-label` | the words under a number | one line, 22 px |
+| `.kpi-label` | the words under a number | one line |
 | `.grid3`, `.grid2` | three or two columns | gap 28 px |
-| `.chip.c`, `.chip.m`, `.chip.e` | drug chips | teal, amber, slate backgrounds |
-| `.design`, `.box`, `.mid` | the two-domain diagram of slide 15 | |
+| `.chip` | a short labeled pill | `.c` teal, `.m` amber, `.e` slate |
+| `.design`, `.box`, `.mid` | two boxes joined by an arrow | |
 | `.def` | a definition | see below |
 | `.src` | the source line, fixed at the bottom | one line when possible |
-| `.notes` | speaker notes | hidden; shown with the S key |
+| `.notes` | speaker notes | hidden, shown with the S key |
 | `.chart` | empty container for a chart | the script fills it |
-| `.step` | reading order inside one diagram only | `style="--d:.3s"`; never on plain text |
-| `svg .pt` | a point that pops in | `style:'--d:.4s'` sets the delay |
-| `svg .vlabel` | a label that fades in | set `transition-delay` inline |
-| `svg .bar`, `.hbar`, `.line` | bars and lines that draw | set by the chart functions |
+| `.two-by-two` | a 2 × 2 table | cells with `.step` fill in reading order |
 
-Colors carry meaning. Teal is the positive control or the main series.
-Amber is the index drug. Slate is the negative control. Red is a problem.
-Keep this mapping in every new chart. Use the object `C` in the script.
+## Text on a slide
+
+- Little text. A title that states the message, one chart or a few numbers,
+  at most three short lines. All details go to `notes`.
+- Short sentences. Plain English. Active voice. No idioms.
+- Every slide has a one-line source, except the source slides.
+- No text animations. A chart may draw when the slide opens. The counts of a
+  table may fill in reading order. That is all.
+- Colors carry meaning. Define the mapping in the project's `AGENTS.md` and
+  keep it in every chart. The template uses teal for the main series, amber
+  for the index case, slate for the control, red for a problem.
 
 ## Definitions and abbreviations
 
-Every definition on a slide uses the same component. The label "Definition"
-comes from CSS, so the markup stays short:
+Every definition on a slide uses one component. The label "Definition" comes
+from CSS, so the markup stays short:
 
 ```html
 <div class="def"><p>FAERS, the FDA Adverse Event Reporting System, is ...</p></div>
@@ -73,113 +98,115 @@ comes from CSS, so the markup stays short:
 | Variant | Use |
 |---|---|
 | `.def` | in the flow, under the content |
-| `.def.bottom` | fixed at the bottom, above the source line. Use it when the slide has free space below |
-| `.def.quote` | a quoted definition, italic, with the attribution in a `<span class="small muted">` |
+| `.def.bottom` | fixed at the bottom, above the source line. Use it when the lower half of the slide is free |
+| `.def.quote` | a quoted definition, italic, with the attribution in `<span class="small muted">` |
 
 Rules:
 
 - One band names one term, or two or three terms of the same slide. Keep each
   sentence under 25 words.
 - Define an abbreviation at its first use on a slide. Expand a short form
-  inline when it appears inside a sentence, for example "MedDRA, the Medical
+  inline when it sits inside a sentence, for example "MedDRA, the Medical
   Dictionary for Regulatory Activities".
 - Author initials and journal names in a citation need no definition.
 - Check the free space before you add a band: print the deck and look. The
-  band is about 95 px for one line and 160 px for three lines.
-
-Terms already defined, in order of the deck:
-
-| Slide | Term |
-|---|---|
-| 4 | H1N1, CDC, ILINet, FluView |
-| 9 | r, the Pearson correlation |
-| 12 | big data (quote), FDA, VigiBase |
-| 15 | FAERS |
-| 17 | ROR, signal |
-| 18 | p, the p-value |
-| 22, 29 | MedDRA |
-| 28 | BERT, RoBERTa, GPT-4, F1 |
-| 29 | SMM4H |
-| 31 | GLP-1, AI |
-| 32 | API |
-| 33 | EMA, EudraVigilance, AEMS, InfoViP |
-| 34 | EU, AI Act |
+  band is about 95 px high for one line and 160 px for three lines. If the
+  content reaches the bottom, shrink the chart container or put the band in
+  the flow.
+- List the terms already defined, with their slides, in the project's
+  `AGENTS.md`.
 
 ## Chart functions
 
-All functions take a host element first and draw SVG with the helpers `el`,
-`txt`, `svgIn`, `legend`. Sizes are in viewBox units.
+The template ships with these functions. Each one takes a host element first
+and draws SVG with the helpers `el`, `txt`, `svgIn`, `legend`. Sizes are in
+viewBox units. Use the object `C` for colors.
 
-| Function | Shape of the data | Used on |
+| Function | Shape of the data | Makes |
 |---|---|---|
-| `hbar(host,{W,H,L,R,T,max,items:[{label,sub,value,display,color}],axis})` | horizontal bars | 18, 29 |
-| `grouped(host,{W,H,yMax,yTicks,yUnit,labelMin,fmt,cats,rotate,series:[{name,color,values}]})` | grouped bars | 19, 25 |
-| `forest(host,{groups:[{title,total,rows:[{label,n,pct,est,lo,hi,color}]}]})` | odds ratios on a log scale | 20 |
-| `lines(host,{yMax,yTicks,yTitle,series:[{name,color,values}]})` | line charts from `Q` | 21, 22 |
-| `scatter(host,{panels:[{title,color,x,y,xMax,yMax,yTicks,r,p}]})` | one panel per drug | 23 |
-| `waffle(host,pct)` | 100 dots | 14 |
-| `timeline(host,events,opts)` | a day axis; `opts.days`, `opts.H`, `opts.brackets` | 4, 6 |
-| `map2009(host)` | the US map; returns `play()` and `reset()` | 3 |
-| `lessons(host)` | three pictograms under the cards | 11 |
+| `hbar(host,{W,H,L,R,T,max,items:[{label,sub,value,display,color}],axis})` | rows with a value | horizontal bars |
+| `grouped(host,{W,H,yMax,yTicks,yUnit,labelMin,fmt,cats,rotate,series:[{name,color,values}]})` | categories × series | grouped bars |
+| `forest(host,{groups:[{title,total,rows:[{label,n,pct,est,lo,hi,color}]}]})` | estimates with intervals | a forest plot on a log scale |
+| `lines(host,{yMax,yTicks,yTitle,labels,xEvery,series:[{name,color,values}]})` | series over time | line charts |
+| `scatter(host,{panels:[{title,color,x,y,xMax,yMax,yTicks,r,p}]})` | pairs of series | one panel per drug |
+| `waffle(host,pct)` | one percentage | 100 dots |
+| `timeline(host,events,opts)` | events on a day axis; `opts.days`, `opts.H`, `opts.brackets` | a day-axis diagram |
 
-The map of slide 3:
+A new chart function has the same shape: `function name(host,cfg)`, one
+`svgIn(host,W,H)`, and a return of `{play,reset}` only when it needs a script
+animation. Put the container's `data-anim="name"` and the function's result
+on `host._anim`. The engine calls `play()` when the slide opens and `reset()`
+when it closes.
 
-- `D` holds the first-case day by state, counted from 15 April 2009.
-- `K` holds the confirmed and probable cases by state on 24 July 2009. The
-  dot area follows the count: `rad(v)` is the radius.
-- The legend under Texas shows 100, 1,000 and 6,000 cases. Change it if the
-  data changes.
-- The date counter runs with `0.07` seconds per day. The dots use the same
-  rate in their `--d` delay.
+## Animation classes
 
-The quarterly data `Q` has 54 quarters. The sums of `fC`, `fM`, `fE` must
-stay 2,144, 880 and 842. The zero-lag correlations must stay 0.37, 0.38 and
-0.05.
+| Class | Effect | Delay |
+|---|---|---|
+| `.step` | fade in, for a reading order inside one diagram only | `style="--d:.3s"` |
+| `svg .pt` | a point that pops in | `style:'--d:.4s'` |
+| `svg .vlabel` | a label that fades in | inline `transition-delay` |
+| `svg .bar`, `.hbar`, `.line` | bars that grow, a line that draws | set by the chart functions |
 
-## Add a definition
+Keep one rate for one diagram. Do not use `.step` on plain text. The print
+rules and the overview thumbnails force every element visible.
 
-1. Find the slide where the term first appears.
-2. Check the free space: print the deck, look at the slide.
-3. Add the band. Use `.def.bottom` when the lower half is free. If the
-   content reaches the bottom, shrink the chart container or put the band in
-   the flow.
-4. Put the detail in `notes`, not in the band.
+## Keys for the presenter
 
-## Add a chart
-
-1. Add `<div class="chart" id="c-name" style="height:NNNpx"></div>`.
-2. Write the function before the engine comment. Use `C` for colors and
-   `legend()` for the key.
-3. Add one call after `lessons(...)`.
-4. Use `svg .pt` and `svg .vlabel` for the elements that appear in a reading
-   order. Do not animate plain text.
+| Key | Action |
+|---|---|
+| → ↓ Space PgDn | Next slide |
+| ← ↑ PgUp Backspace | Previous slide |
+| Home / End | First / last slide |
+| F | Full screen |
+| S | Speaker notes with a timer |
+| O or Esc | Overview grid, click a thumbnail to jump |
+| P | Print, or save as PDF with one slide per page |
+| ? | Help |
 
 ## Add a slide
 
 1. Copy a `<section>`. Give it a new `id` and a `data-section`.
-2. Place it. The `id` order must match the visual order; the engine counts
-   the sections.
+2. Place it in order.
 3. Add `src` and `notes`.
-4. Update the slide table in `AGENTS.md` and the README if the parts change.
+4. Update the slide list in the project's `AGENTS.md` and the README.
+
+## Add a chart
+
+1. Add `<div class="chart" id="c-name" style="height:NNNpx"></div>`.
+2. Use a function from the table, or write a new one before the engine
+   comment.
+3. Add one call with the data.
+4. Add a one-sentence caption next to the chart, and the source in `src`.
+
+## Add a definition
+
+1. Find the slide where the term first appears.
+2. Print the deck and look at the free space on that slide.
+3. Add the band. Use `.def.bottom` when the lower half is free.
+4. Put the detail in `notes`, not in the band.
 
 ## Checks
 
-Run all of them after every change. One syntax error stops the deck, and a
-wrong end tag breaks the document with no error message.
+Run all of them after every change. One syntax error stops the whole deck,
+and a wrong end tag breaks the document with no error message. Set `DECK` to
+the path of the deck and `N` to the number of slides.
 
 ```bash
-cd /Users/dimitris.spachos/Projects/lecture
-python3 -c "import re;s=open('big-data-pharmacovigilance.html').read();open('/tmp/deck.js','w').write(re.findall(r'<script>(.*?)</script>',s,re.S)[-1])"
+DECK=path/to/deck.html
+python3 -c "import re,sys;s=open(sys.argv[1]).read();open('/tmp/deck.js','w').write(re.findall(r'<script>(.*?)</script>',s,re.S)[-1])" "$DECK"
 node --check /tmp/deck.js
 
-CH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-"$CH" --headless=new --disable-gpu --virtual-time-budget=3000 --enable-logging=stderr --v=1 --dump-dom "file:///Users/dimitris.spachos/Projects/lecture/big-data-pharmacovigilance.html#/1" > /tmp/dom.html 2>/tmp/chrome.log
-grep -ci CONSOLE /tmp/chrome.log             # must be 0
-grep -o 'class="thumb' /tmp/dom.html | wc -l  # must be 40
+CH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"   # or the Chrome of the system
+"$CH" --headless=new --disable-gpu --virtual-time-budget=3000 --enable-logging=stderr --v=1 --dump-dom "file://$PWD/$DECK#/1" > /tmp/dom.html 2>/tmp/chrome.log
+grep -ci CONSOLE /tmp/chrome.log                                 # must be 0
+grep -o 'class="thumb' /tmp/dom.html | wc -l               # must be N
 
-"$CH" --headless=new --disable-gpu --no-pdf-header-footer --print-to-pdf=/tmp/deck.pdf --virtual-time-budget=8000 "file:///Users/dimitris.spachos/Projects/lecture/big-data-pharmacovigilance.html"
-pdftoppm -r 60 -png /tmp/deck.pdf /tmp/p      # look at each changed slide
+"$CH" --headless=new --disable-gpu --no-pdf-header-footer --print-to-pdf=/tmp/deck.pdf --virtual-time-budget=8000 "file://$PWD/$DECK"
+pdftoppm -r 60 -png /tmp/deck.pdf /tmp/p                    # look at each changed slide
 ```
+
+Count the open and close tags of each slide with a short script. A slide
+that ends with `</div>` in place of `</h2>` gives no error.
 
 A plain `--screenshot` catches a slide in the middle of its transitions. Use
 the print path to judge the final look.
@@ -187,5 +214,7 @@ the print path to judge the final look.
 ## Before you deliver
 
 - Compare each number with its source.
-- Re-check the fast-moving facts: FDA, EMA, EU law, X API prices.
+- Re-check the fast-moving facts.
 - Commit with a Conventional Commit message and push to `origin`.
+- Keep the project's `AGENTS.md` current: the slide list, the defined terms,
+  the data constants, and the open items.
