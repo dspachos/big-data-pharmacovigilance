@@ -300,6 +300,7 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
     <div class="card top step" style="--d:.25s"><h3>2 · Use control drugs</h3><p>One drug with a known effect, one without. The method must tell them apart.</p></div>
     <div class="card top step" style="--d:.5s"><h3>3 · Expect the platform to change</h3><p>Record the extraction date. Never depend on one company's tool.</p></div>
   </div>
+  <div class="chart" id="c-lessons" style="height:410px"></div>
   <p class="src">Lessons drawn from Lazer D et al. Science 2014 and applied in Spachos D et al. Health Informatics Journal 2020.</p>
   <div class="notes">These three lessons are the design rules of the PhD work in Part 2. The official reference was FAERS. The controls were clonazepam and escitalopram. The platform risk became real in 2023, as Part 3 shows.</div>
 </section>
@@ -968,6 +969,72 @@ hbar(document.getElementById('c-ladder'),{W:620,H:440,L:230,R:110,T:40,max:1,ite
   {label:'1 · Is there an event?',sub:'classification',value:0.84,display:'F1 0.84',color:C.teal},
   {label:'2 · Which words?',sub:'span extraction',value:0.39,display:'F1 0.39',color:C.amber},
   {label:'3 · Which MedDRA term?',sub:'normalization',value:0.54,display:'F1 0.54',color:C.slate}],axis:[0,0.25,0.5,0.75,1]});
+lessons(document.getElementById('c-lessons'));
+
+/* slide 11: three pictograms under the lesson cards, one per column */
+function tube(g,tx,level,color,soft,dash){
+  const y=96,h=140,w=44,id='tb'+Math.round(tx);
+  el('rect',{x:tx-w/2,y:y,width:w,height:h,rx:w/2},el('clipPath',{id:id},g));
+  if(level>0)el('rect',{x:tx-w/2,y:y+h-level*h,width:w,height:level*h,fill:soft,'clip-path':'url(#'+id+')'},g);
+  el('rect',{x:tx-w/2,y:y,width:w,height:h,rx:w/2,fill:'none',stroke:color,'stroke-width':3,'stroke-dasharray':dash?'8 6':'none'},g);
+}
+function iconReference(g,cx){
+  const dx=cx-140,dy=180;
+  [[-48,-42,6],[-20,-60,5],[10,-52,7],[40,-38,5],[-58,-8,5],[-28,-16,8],[2,-12,6],[32,-4,7],[56,-20,4],[-42,26,6],[-12,30,7],[22,34,5],[48,22,6],[-64,40,4],[0,62,5],[38,56,4]].forEach(function(p,i){
+    el('circle',{cx:dx+p[0],cy:dy+p[1],r:p[2],fill:i%3?C.teal:'#99f6e4','class':'pt',style:'--d:'+(0.9+i*0.04).toFixed(2)+'s'},g);});
+  txt(g,dx,dy+100,'search data','cap',{'text-anchor':'middle',style:'font-size:17px'});
+  const ay=dy-26;
+  el('line',{x1:cx-30,x2:cx+30,y1:ay,y2:ay,stroke:C.muted,'stroke-width':2.5},g);
+  el('path',{d:'M '+(cx-30)+' '+ay+' l 11 -7 l 0 14 z',fill:C.muted},g);
+  el('path',{d:'M '+(cx+30)+' '+ay+' l -11 -7 l 0 14 z',fill:C.muted},g);
+  txt(g,cx,ay-14,'compare','cap',{'text-anchor':'middle',style:'font-size:17px'});
+  const x=cx+62,y=96,w=112,h=150;
+  el('rect',{x:x,y:y,width:w,height:h,rx:10,fill:'#fff',stroke:C.ink,'stroke-width':2.5},g);
+  txt(g,x+w/2,y+34,'official data','lbl',{fill:C.teal,'text-anchor':'middle',style:'font-size:19px'});
+  [58,78,98,118].forEach(function(o){el('line',{x1:x+18,x2:x+w-18,y1:y+o,y2:y+o,stroke:C.grid,'stroke-width':3,'stroke-linecap':'round'},g);});
+  const seal=el('g',{'class':'pt',style:'--d:1.6s'},g);
+  el('circle',{cx:x+w-4,cy:y+h-2,r:22,fill:C.teal},seal);
+  el('path',{d:'M '+(x+w-13)+' '+(y+h-2)+' l 7 7 l 14 -14',stroke:'#fff','stroke-width':3.5,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'},seal);
+  txt(g,x+w/2,y+h+36,'the data regulators trust','cap',{'text-anchor':'middle',style:'font-size:17px'});
+}
+function iconControls(g,cx){
+  [[C.teal,'#ccfbf1',0.72,'clonazepam','positive control',''],[C.amber,'#fef3c7',0.45,'mirtazapine','index drug','?'],[C.slate,'#e2e8f0',0.14,'escitalopram','negative control','']].forEach(function(c,i){
+    const tx=cx+(i-1)*142;tube(g,tx,c[2],c[0],c[1],i===1);
+    if(c[5])txt(g,tx,154,c[5],'lbl pt',{fill:c[0],'text-anchor':'middle',style:'font-size:40px;--d:1.7s'});
+    txt(g,tx,274,c[3],'lbl',{fill:c[0],'text-anchor':'middle',style:'font-size:18px'});
+    txt(g,tx,296,c[4],'cap',{'text-anchor':'middle',style:'font-size:15px'});
+  });
+}
+function iconPlatform(g,cx){
+  const x=cx-165,y=96,w=130,h=130;
+  el('rect',{x:x+22,y:y-8,width:8,height:22,rx:4,fill:C.ink},g);el('rect',{x:x+w-30,y:y-8,width:8,height:22,rx:4,fill:C.ink},g);
+  el('rect',{x:x,y:y,width:w,height:h,rx:12,fill:'#fff',stroke:C.ink,'stroke-width':2.5},g);
+  el('path',{d:'M '+x+' '+(y+32)+' v -20 a 12 12 0 0 1 12 -12 h '+(w-24)+' a 12 12 0 0 1 12 12 v 20 z',fill:C.ink},g);
+  for(let r=0;r<3;r++)for(let c=0;c<4;c++)el('rect',{x:x+13+c*27,y:y+48+r*26,width:20,height:18,rx:4,fill:C.grid},g);
+  el('ellipse',{cx:x+77,cy:y+83,rx:15,ry:14,fill:'none',stroke:C.red,'stroke-width':3,'class':'pt',style:'--d:1.7s'},g);
+  txt(g,x+w/2,y+h+36,'extraction date','cap',{'text-anchor':'middle',style:'font-size:17px'});
+  const px=cx+45,py=96,pw=86,ph=148;
+  el('rect',{x:px,y:py,width:pw,height:ph,rx:14,fill:'#fff',stroke:C.ink,'stroke-width':2.5},g);
+  el('line',{x1:px+30,x2:px+pw-30,y1:py+16,y2:py+16,stroke:C.grid,'stroke-width':3,'stroke-linecap':'round'},g);
+  el('line',{x1:px+28,x2:px+pw-28,y1:py+ph-12,y2:py+ph-12,stroke:C.grid,'stroke-width':3,'stroke-linecap':'round'},g);
+  el('path',{d:'M '+(px+16)+' '+(py+34)+' L '+(px+46)+' '+(py+66)+' L '+(px+30)+' '+(py+92)+' L '+(px+62)+' '+(py+114)+' L '+(px+50)+' '+(py+136),stroke:C.red,'stroke-width':3,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'},g);
+  txt(g,px+pw/2,py+ph+36,'the tool can change','cap',{'text-anchor':'middle',style:'font-size:17px'});
+}
+function lessons(host){
+  const W=1408,H=410,gap=28,colW=(W-2*gap)/3,s=svgIn(host,W,H);
+  const icons=[iconReference,iconControls,iconPlatform];
+  const caps=[['In the thesis: the regulator\u0027s report database','4,704,663 reports after cleaning'],['In the thesis: two control drugs','clonazepam and escitalopram, next to mirtazapine'],['In 2023: the platform closed its door','the risk became real, Part 3']];
+  icons.forEach(function(fn,i){
+    const cx=i*(colW+gap)+colW/2;
+    const g=el('g',{'class':'step',style:'--d:'+(0.75+i*0.25)+'s'},s);
+    el('line',{x1:cx,x2:cx,y1:0,y2:22,stroke:'#cbd5e1','stroke-width':2},g);
+    el('circle',{cx:cx,cy:27,r:4,fill:'#cbd5e1'},g);
+    el('rect',{x:cx-212,y:44,width:424,height:262,rx:20,fill:'#f8fafc'},g);
+    fn(g,cx);
+    txt(g,cx,352,caps[i][0],'lbl',{'text-anchor':'middle',style:'font-size:20px'});
+    txt(g,cx,378,caps[i][1],'cap',{'text-anchor':'middle',style:'font-size:16px'});
+  });
+}
 
 /* ---------- engine ---------- */
 const stage=document.getElementById('stage');
