@@ -51,6 +51,9 @@ These rules come from the owner. Keep them.
 |---|---|
 | `Big Data - D.Spachos.pdf` | The old lecture. Source of the topic and of one figure (Google Flu Trends, Nature 2009). |
 | `big-data-pharmacovigilance.html` | The new lecture. One file, no external libraries, works offline. |
+| `index.html` | Redirects to the deck. Entry point for GitHub Pages. |
+| `README.md` | The public description: what the lecture is, the keys, the sources. |
+| `.agents/skills/lecture-deck/` | The general skill for this kind of deck, with `assets/template.html`. A copy lives in `~/.agents/skills/lecture-deck/`. |
 | `AGENTS.md` | This file. |
 
 ## Where the source material lives
@@ -269,9 +272,10 @@ Run these checks after every change.
 ## Open items
 
 - The owner did not confirm the co-presenter line on slide 1.
-- The three "reasons for not reporting" (63%, 53%, 52%) are in the notes of
-  slide 9 only. They come from the old deck (PMC5045838). No session read the
-  original paper. Verify them or remove them.
+- The three reasons for not reporting in the notes of slide 14 (lack of time,
+  workflow, uncertainty) come from the old deck's reading of PMC5045838. No
+  session read the original paper. Verify them or remove them. The old
+  percentages (63%, 53%, 52%) are out of the deck.
 - The CDC timeline facts and the 2009 totals were read on 2 December 2026 from
   the CDC pages and from Shrestha 2011. The first-case dates by state come from
   the CDC daily updates of April to June 2009, as compiled in the Wikipedia
@@ -279,4 +283,16 @@ Run these checks after every change.
   stricter citation, check the archive.cdc.gov daily updates directly.
 - A PDF export and a PPTX version may be requested. For PDF, press P in the
   browser (landscape, no margins, background graphics on).
+- Slide 11 names the first pictogram "the regulator's report database", not
+  FAERS, because slide 11 comes before the FAERS definition on slide 15. The
+  owner can ask for the name.
+- The dot sizes on slide 3 come from the CDC table of 24 July 2009. The CDC
+  writes that state health departments reported different totals; the map
+  keeps the CDC table for one consistent source.
+- The skill exists in three copies with one name: `~/.agents/skills/`, this
+  repository, and `ai-agents-pharmacovigilance`. Pi prints a duplicate-name
+  warning in a project that has both the user copy and a project copy, and
+  loads one of them. Edit one copy and copy it to the other two.
+- `.pi/` holds local taskplane state and is not tracked. Decide to ignore it
+  or to commit it.
 - If the owner wants a Greek version, keep the English file as the master.
