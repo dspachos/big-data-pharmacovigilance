@@ -239,7 +239,7 @@ Run these checks after every change.
 1. **Syntax of the script.** One syntax error stops the whole deck.
 
    ```bash
-   cd /Users/dimitris.spachos/Projects/lecture
+   cd /Users/dimitris.spachos/Projects/big-data-pharmacovigilance
    python3 -c "import re;s=open('big-data-pharmacovigilance.html').read();open('/tmp/deck.js','w').write(re.findall(r'<script>(.*?)</script>',s,re.S)[-1])"
    node --check /tmp/deck.js
    ```
@@ -252,7 +252,7 @@ Run these checks after every change.
 
    ```bash
    CH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-   "$CH" --headless=new --disable-gpu --virtual-time-budget=3000 --enable-logging=stderr --v=1 --dump-dom "file:///Users/dimitris.spachos/Projects/lecture/big-data-pharmacovigilance.html#/1" > /tmp/dom.html
+   "$CH" --headless=new --disable-gpu --virtual-time-budget=3000 --enable-logging=stderr --v=1 --dump-dom "file:///Users/dimitris.spachos/Projects/big-data-pharmacovigilance/big-data-pharmacovigilance.html#/1" > /tmp/dom.html
    grep -ci CONSOLE /tmp/chrome.log            # must be 0 (use 2>/tmp/chrome.log)
    grep -o 'class="thumb' /tmp/dom.html | wc -l  # must equal the number of slides
    ```
@@ -260,7 +260,7 @@ Run these checks after every change.
 4. **Look of every slide.** Use the print path, which shows all content:
 
    ```bash
-   "$CH" --headless=new --disable-gpu --no-pdf-header-footer --print-to-pdf=/tmp/deck.pdf --virtual-time-budget=6000 "file:///Users/dimitris.spachos/Projects/lecture/big-data-pharmacovigilance.html"
+   "$CH" --headless=new --disable-gpu --no-pdf-header-footer --print-to-pdf=/tmp/deck.pdf --virtual-time-budget=6000 "file:///Users/dimitris.spachos/Projects/big-data-pharmacovigilance/big-data-pharmacovigilance.html"
    pdftoppm -r 60 -png /tmp/deck.pdf /tmp/p
    ```
 
