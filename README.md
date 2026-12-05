@@ -36,10 +36,10 @@ Add the slide number to the URL to open a slide directly, for example
 | Slides | Part | Content |
 |---|---|---|
 | 1 | Title | |
-| 2 to 12 | Part 1. The Google Flu case | The 2009 flu pandemic as an animated map. How the CDC tracks flu, and why the numbers arrive late. The change of axis from doctor visits to search queries. What Google did. The Nature 2009 result. The missed first wave of 2009, the failure of 2013, and three lessons for drug safety. |
-| 13 to 26 | Part 2. Search data in drug safety | The problem of under-reporting. Mirtazapine and its early clues of abuse. Two data domains, one index drug, two control drugs. Search analytics and the reporting odds ratio. The results on mirtazapine, the gabapentinoids and quetiapine, with two charts drawn from the real quarterly data of the 2020 paper. |
-| 27 to 36 | Part 3. What is happening today | Language models since 2020, the SMM4H benchmark, the reviews of 2024 to 2026, the GLP-1 example, the closure of the X API, the regulators, the EU rules for AI and health data, six traps, ethics. |
-| 37 to 40 | Closing | Five take-home messages, the sources, thanks. |
+| 2 to 10 | Part 1. The Google Flu case | The 2009 flu pandemic as an animated map. How the CDC tracks flu, and why the numbers arrive late. The change of axis from doctor visits to search queries. What Google did. The Nature 2009 result. The two failures (2009 and 2013), and three lessons for drug safety. |
+| 11 to 24 | Part 2. Search data in drug safety | Pharmacovigilance and big data (volume, velocity, veracity). The 94% under-reporting problem. Mirtazapine and its early clues of abuse. Two data domains, one index drug, two control drugs. Search analytics and the reporting odds ratio. The results on mirtazapine, the gabapentinoids and quetiapine, with side-by-side quarterly charts and correlation plots from the 2020 dataset. |
+| 25 to 34 | Part 3. What is happening today | Language models since 2020, the SMM4H benchmark, the reviews of 2024 to 2026, the GLP-1 example, the closure of the X API, the regulators, the EU rules for AI and health data, four traps, ethics. |
+| 35 to 38 | Closing | Five take-home messages, the sources, thanks. |
 
 Every slide carries a one-line source. The speaker notes hold the detail.
 

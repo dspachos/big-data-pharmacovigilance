@@ -11,7 +11,7 @@ A lecture for the School of Medicine of the Aristotle University of Thessaloniki
 lecture must be in English and state of the art.
 
 The old lecture is `Big Data - D.Spachos.pdf` (42 slides, Google Slides, 2020).
-The new lecture is `big-data-pharmacovigilance.html` (40 slides, version 3).
+The new lecture is `big-data-pharmacovigilance.html` (38 slides, version 4).
 It keeps the PhD results of the old lecture and adds the field from 2020 to
 2026.
 
@@ -27,8 +27,8 @@ formats (PDF, maybe PPTX) may follow later.
 These rules come from the owner. Keep them.
 
 1. **Little text on a slide.** A title that states the message, one chart or
-   a few numbers, at most three short lines. All details go to the speaker
-   notes. Version 1 had too much text and was rejected for it.
+   a few numbers, at most three short lines. Speaker notes stay ultra-short
+   (2–3 scannable bullet cues per slide for live reading).
 2. **Three parts, in this order:**
    - Part 1: The Google Flu case.
    - Part 2: My PhD work.
@@ -99,34 +99,34 @@ Terms already defined, in order of the deck:
 |---|---|
 | 4 | H1N1, CDC, ILINet, FluView |
 | 9 | r, the Pearson correlation |
-| 12 | big data (quote), FDA, VigiBase |
-| 15 | NaSSA |
-| 16 | FAERS |
-| 18 | ROR, signal |
-| 19 | p, the p-value |
-| 23, 29 | MedDRA |
-| 25 | Google score, correlation (the columns of the table) |
-| 28 | BERT, RoBERTa, GPT-4, F1 |
-| 29 | SMM4H |
-| 31 | GLP-1, AI |
-| 32 | API |
-| 33 | EMA, EudraVigilance, AEMS, InfoViP |
-| 34 | EU, AI Act |
+| 12 | pharmacovigilance, big data, FDA, VigiBase |
+| 14 | NaSSA |
+| 15 | FAERS |
+| 17 | ROR, signal |
+| 18 | p, the p-value |
+| 21 | MedDRA |
+| 23 | Google score, correlation (the columns of the table) |
+| 26 | BERT, RoBERTa, GPT-4, F1 |
+| 27 | SMM4H |
+| 29 | GLP-1, AI |
+| 30 | API |
+| 31 | EMA, EudraVigilance |
+| 32 | EU AI Act, EHDS |
 
 When a new slide brings a new term, add a band and add the term here.
 - **Facts come from sources read in the session.** The Part 3 facts were
   researched on 2 December 2026. Re-check the fast-moving items (FDA, EMA, EU
   law, X API prices) before a later delivery.
 
-## Structure of the deck (40 slides)
+## Structure of the deck (38 slides)
 
 | Slides | Content |
 |---|---|
 | 1 | Title |
-| 2–12 | Part 1, The Google Flu case: opener, the 2009 spread map (animated, dots sized by the cases of each state), the CDC and its tracking (pipeline diagram), the problems, the change of axis (lead-time diagram), what Google did, the Nature 2009 figure, the missed first wave of 2009, the 2014 failure, three lessons (with three pictograms), big data in three dimensions |
-| 13–26 | Part 2, Search data in drug safety: opener, 94% under-reporting, mirtazapine overview, design diagram, method 1 (search analytics), method 2 (ROR), results (popularity, words, forest plot, two line charts from real data, scatter), four-drug table, limits (with the signal process diagram) |
-| 27–36 | Part 3, What is happening today: opener, models timeline, SMM4H ladder, reviews, GLP-1 example, X API 2023, regulators, EU law, six traps, ethics |
-| 37–40 | Five messages, sources (2 slides), thanks |
+| 2–10 | Part 1, The Google Flu case: opener, the 2009 spread map (animated, dots sized by the cases of each state), the CDC and its tracking (pipeline diagram), the problems, the change of axis (lead-time diagram), what Google did, the Nature 2009 figure, the two failures (2009 and 2013), three lessons (with three generic pictograms) |
+| 11–24 | Part 2, Search data in drug safety: opener, pharmacovigilance & big data in three dimensions, 94% under-reporting, mirtazapine overview, design diagram, method 1 (search analytics with concrete query filter), method 2 (ROR), results (popularity, sorted lay vs clinical words, 4-group forest plot, side-by-side 54-quarter line charts, scatter with trend lines), four-drug table, limits (with the signal process diagram) |
+| 25–34 | Part 3, What is happening today: opener, models timeline, SMM4H ladder with concrete post example, reviews, GLP-1 example, X API 2023, regulators, EU law, four traps, ethics |
+| 35–38 | Five messages, sources (2 slides), thanks |
 
 Timing: about 45 minutes. The speaker notes carry the detail.
 
@@ -174,7 +174,7 @@ Order of the code:
 3. Chart functions: `hbar`, `grouped`, `forest`, `lines`, `scatter`, `waffle`,
    `timeline` (the day-axis diagrams of slides 4 and 6; `opts.H` sets the
    height), `map2009` (the spread map of slide 3), `lessons` (the pictograms
-   of slide 11), `limits` (the signal process of slide 26).
+   of slide 10), `limits` (the signal process of slide 24).
 4. One call per chart container: `c-map`, `c-cdc`, `c-lead`, `c-waffle`,
    `c-sps`, `c-freq`, `c-forest`, `c-lines-google`, `c-lines-faers`, `c-scatter`,
    `c-ladder`, `c-lessons`, `c-limits`.
@@ -273,10 +273,6 @@ Run these checks after every change.
 ## Open items
 
 - The owner did not confirm the co-presenter line on slide 1.
-- The three reasons for not reporting in the notes of slide 14 (lack of time,
-  workflow, uncertainty) come from the old deck's reading of PMC5045838. No
-  session read the original paper. Verify them or remove them. The old
-  percentages (63%, 53%, 52%) are out of the deck.
 - The CDC timeline facts and the 2009 totals were read on 2 December 2026 from
   the CDC pages and from Shrestha 2011. The first-case dates by state come from
   the CDC daily updates of April to June 2009, as compiled in the Wikipedia
@@ -284,9 +280,6 @@ Run these checks after every change.
   stricter citation, check the archive.cdc.gov daily updates directly.
 - A PDF export and a PPTX version may be requested. For PDF, press P in the
   browser (landscape, no margins, background graphics on).
-- Slide 11 names the first pictogram "the regulator's report database", not
-  FAERS, because slide 11 comes before the FAERS definition on slide 16. The
-  owner can ask for the name.
 - The dot sizes on slide 3 come from the CDC table of 24 July 2009. The CDC
   writes that state health departments reported different totals; the map
   keeps the CDC table for one consistent source.
