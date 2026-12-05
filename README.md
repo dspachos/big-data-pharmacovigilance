@@ -37,7 +37,7 @@ Add the slide number to the URL to open a slide directly, for example
 |---|---|---|
 | 1 | Title | |
 | 2 to 12 | Part 1. The Google Flu case | The 2009 flu pandemic as an animated map. How the CDC tracks flu, and why the numbers arrive late. The change of axis from doctor visits to search queries. What Google did. The Nature 2009 result. The missed first wave of 2009, the failure of 2013, and three lessons for drug safety. |
-| 13 to 25 | Part 2. My PhD work | The problem of under-reporting. Two data domains, one index drug, two control drugs. Search analytics and the reporting odds ratio. The results on mirtazapine, the gabapentinoids and quetiapine, with two charts drawn from the real quarterly data of the 2020 paper. |
+| 13 to 25 | Part 2. Search data in drug safety | The problem of under-reporting. Two data domains, one index drug, two control drugs. Search analytics and the reporting odds ratio. The results on mirtazapine, the gabapentinoids and quetiapine, with two charts drawn from the real quarterly data of the 2020 paper. |
 | 26 to 35 | Part 3. What is happening today | Language models since 2020, the SMM4H benchmark, the reviews of 2024 to 2026, the GLP-1 example, the closure of the X API, the regulators, the EU rules for AI and health data, six traps, ethics. |
 | 36 to 39 | Closing | Five take-home messages, the sources, thanks. |
 

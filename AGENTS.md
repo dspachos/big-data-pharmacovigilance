@@ -123,7 +123,7 @@ When a new slide brings a new term, add a band and add the term here.
 |---|---|
 | 1 | Title |
 | 2–12 | Part 1, The Google Flu case: opener, the 2009 spread map (animated, dots sized by the cases of each state), the CDC and its tracking (pipeline diagram), the problems, the change of axis (lead-time diagram), what Google did, the Nature 2009 figure, the missed first wave of 2009, the 2014 failure, three lessons (with three pictograms), big data in three dimensions |
-| 13–25 | Part 2, My PhD work: opener, 94% under-reporting, design diagram, method 1 (search analytics), method 2 (ROR), results (popularity, words, forest plot, two line charts from real data, scatter), four-drug table, limits (with the signal process diagram) |
+| 13–25 | Part 2, Search data in drug safety: opener, 94% under-reporting, design diagram, method 1 (search analytics), method 2 (ROR), results (popularity, words, forest plot, two line charts from real data, scatter), four-drug table, limits (with the signal process diagram) |
 | 26–35 | Part 3, What is happening today: opener, models timeline, SMM4H ladder, reviews, GLP-1 example, X API 2023, regulators, EU law, six traps, ethics |
 | 36–39 | Five messages, sources (2 slides), thanks |
 
@@ -147,8 +147,8 @@ The file has three parts: styles, slides, script.
 ### Slides (inside `<div class="stage" id="stage">`)
 
 ```html
-<section class="slide" id="s12" data-section="Part 2 · My PhD work">
-  <div class="kicker">Part 2 · My PhD work</div>
+<section class="slide" id="s14" data-section="Part 2 · Search data in drug safety">
+  <div class="kicker">Part 2 · Search data in drug safety</div>
   <h2>The message of the slide, as a sentence</h2>
   ... one chart, or up to three short lines ...
   <p class="src">Source, one line.</p>
