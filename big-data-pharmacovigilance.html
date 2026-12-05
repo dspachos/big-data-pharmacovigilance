@@ -345,8 +345,23 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
   <div class="notes">Each dot is one adverse drug reaction out of one hundred. The red dots never reach a reporting system. The main reasons from the literature are lack of time, poor integration of reporting in the clinical workflow, and uncertainty about the procedure. This picture is the problem that the thesis attacks.</div>
 </section>
 
-<!-- 10 DESIGN -->
+<!-- MIRTAZAPINE -->
 <section class="slide" id="s15" data-section="Part 2 · Search data in drug safety">
+  <div class="kicker">Part 2 · Search data in drug safety</div>
+  <h2>Mirtazapine: an antidepressant with early clues of abuse</h2>
+  <div class="grid3" style="margin-top:16px">
+    <div class="card top t-amber"><h3>Antidepressant since 1996</h3><p>A NaSSA, sold as Remeron. Prescribed for major depression, with strong sedative effects.</p></div>
+    <div class="card top t-slate"><h3>Seen as low risk</h3><p>Antidepressants are considered to have low abuse potential. Mirtazapine is not a controlled drug.</p></div>
+    <div class="card top t-red"><h3>Unexpected clues</h3><p>Listed on recreational drug sites, and found in non-prescribed toxicology screens in Finland and the United Kingdom.</p></div>
+  </div>
+  <p style="margin-top:38px;font-size:28px;max-width:1350px">Question for the study: do search queries and official reports show a pattern of mirtazapine abuse?</p>
+  <div class="def bottom"><p>A NaSSA, a noradrenergic and specific serotonergic antidepressant, blocks alpha-2 adrenergic and serotonin receptors instead of inhibiting reuptake.</p></div>
+  <p class="src">Davis R, Wilde MI. CNS Drugs 1996;5:389–402. Haukka J et al. Addiction 2018;113:464–472. Lowe DJ et al. Eur J Emerg Med 2017;24:126–129. Spachos D et al. Health Informatics Journal 2020.</p>
+  <div class="notes">Before the design, a brief word on the index drug. Mirtazapine, marketed since 1996 under the brand name Remeron, is a noradrenergic and specific serotonergic antidepressant. It blocks alpha-2 adrenergic, serotonin 5-HT2 and 5-HT3, and histamine H1 receptors, and at high doses also muscarinic receptors. Clinically, antidepressants are regarded as having low abuse potential, mostly misused by patients with existing substance use disorders. Yet several clues pointed to mirtazapine: online communities such as PsychonautWiki described sedative and hallucinogenic effects at high doses; post-mortem toxicology in Finland found mirtazapine to be the most common non-prescribed psychoactive drug in fatal poisonings; and an emergency department study in the United Kingdom detected it in 11% of urine samples from suspected illicit drug ingestion. That raised our question: can we detect this pattern systematically across search logs and spontaneous reports?</div>
+</section>
+
+<!-- 10 DESIGN -->
+<section class="slide" id="s16" data-section="Part 2 · Search data in drug safety">
   <div class="kicker">Part 2 · Search data in drug safety</div>
   <h2>Two domains, one drug, two controls</h2>
   <div class="design">
@@ -362,11 +377,11 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
   <p style="text-align:center;font-size:22px;color:var(--muted);margin-top:22px">United States · 54 quarters, 2004 to 2017</p>
   <div class="def bottom"><p>FAERS, the FDA Adverse Event Reporting System, is the database of adverse event reports that manufacturers, doctors and patients send to the FDA. Most reports come from the United States.</p></div>
   <p class="src">Spachos D, Siafis S, Bamidis P, Kouvelas D, Papazisis G. Health Informatics Journal 2020;26(4):2265–2279. FAERS: FDA, Questions and Answers on FDA's Adverse Event Reporting System (fda.gov).</p>
-  <div class="notes">FAERS is a spontaneous reporting database: manufacturers, doctors and patients send a report when they suspect that a drug caused a reaction. Most reports come from the United States. OpenVigil removes duplicates and reports with missing data before the analysis. Two independent data domains, measured separately, then compared over 54 quarters. The index drug is mirtazapine, an antidepressant with low known abuse potential but some signals in toxicology screens. Clonazepam, a benzodiazepine, is the positive control: a working method must find a strong signal. Escitalopram, an SSRI, is the negative control.</div>
+  <div class="notes">FAERS is a spontaneous reporting database: manufacturers, doctors and patients send a report when they suspect that a drug caused a reaction. Most reports come from the United States. OpenVigil removes duplicates and reports with missing data before the analysis. Two independent data domains, measured separately, then compared over 54 quarters. Mirtazapine is the index drug. Clonazepam, a benzodiazepine with well-known abuse potential, is the positive control: a working method must find a strong signal. Escitalopram, a selective serotonin reuptake inhibitor, is the negative control.</div>
 </section>
 
 <!-- 11 METHOD 1 -->
-<section class="slide" id="s16" data-section="Part 2 · Search data in drug safety">
+<section class="slide" id="s17" data-section="Part 2 · Search data in drug safety">
   <div class="kicker">Part 2 · Search data in drug safety</div>
   <h2>Method 1: search analytics</h2>
   <div class="grid2" style="gap:28px;margin-top:8px">
@@ -382,7 +397,7 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
 </section>
 
 <!-- 12 METHOD 2 ROR -->
-<section class="slide" id="s17" data-section="Part 2 · Search data in drug safety">
+<section class="slide" id="s18" data-section="Part 2 · Search data in drug safety">
   <div class="kicker">Part 2 · Search data in drug safety</div>
   <h2>Method 2: the reporting odds ratio</h2>
   <div style="display:grid;grid-template-columns:760px 1fr;gap:56px;align-items:start">
@@ -403,7 +418,7 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
 </section>
 
 <!-- 13 SPS -->
-<section class="slide" id="s18" data-section="Part 2 · Search data in drug safety · Results">
+<section class="slide" id="s19" data-section="Part 2 · Search data in drug safety · Results">
   <div class="kicker">Part 2 · Search data in drug safety · Results</div>
   <h2>Abuse-related searches: clonazepam &gt; mirtazapine &gt; escitalopram</h2>
   <div style="display:grid;grid-template-columns:1fr 520px;gap:60px;align-items:center">
@@ -419,7 +434,7 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
 </section>
 
 <!-- 14 FREQUENCIES -->
-<section class="slide" id="s19" data-section="Part 2 · Search data in drug safety · Results">
+<section class="slide" id="s20" data-section="Part 2 · Search data in drug safety · Results">
   <div class="kicker">Part 2 · Search data in drug safety · Results</div>
   <h2>The word people use is "high"</h2>
   <div style="display:grid;grid-template-columns:1fr 380px;gap:50px;align-items:center">
@@ -431,7 +446,7 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
 </section>
 
 <!-- 15 FOREST -->
-<section class="slide" id="s20" data-section="Part 2 · Search data in drug safety · Results">
+<section class="slide" id="s21" data-section="Part 2 · Search data in drug safety · Results">
   <div class="kicker">Part 2 · Search data in drug safety · Results</div>
   <h2>FAERS: signals for all three drugs, different strength</h2>
   <div class="chart" id="c-forest" style="height:600px;margin-top:0"></div>
@@ -440,7 +455,7 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
 </section>
 
 <!-- 16 LINES GOOGLE -->
-<section class="slide" id="s21" data-section="Part 2 · Search data in drug safety · Results">
+<section class="slide" id="s22" data-section="Part 2 · Search data in drug safety · Results">
   <div class="kicker">Part 2 · Search data in drug safety · Results</div>
   <h2>Thirteen years, the same order</h2>
   <div style="display:grid;grid-template-columns:1fr 360px;gap:44px;align-items:center">
@@ -452,7 +467,7 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
 </section>
 
 <!-- 17 LINES FAERS -->
-<section class="slide" id="s22" data-section="Part 2 · Search data in drug safety · Results">
+<section class="slide" id="s23" data-section="Part 2 · Search data in drug safety · Results">
   <div class="kicker">Part 2 · Search data in drug safety · Results</div>
   <h2>FAERS reports over the same period</h2>
   <div style="display:grid;grid-template-columns:1fr 360px;gap:44px;align-items:center">
@@ -464,7 +479,7 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
 </section>
 
 <!-- 18 CORRELATION -->
-<section class="slide" id="s23" data-section="Part 2 · Search data in drug safety · Results">
+<section class="slide" id="s24" data-section="Part 2 · Search data in drug safety · Results">
   <div class="kicker">Part 2 · Search data in drug safety · Results</div>
   <h2>The two domains move together, except for the negative control</h2>
   <div class="chart" id="c-scatter" style="height:450px"></div>
@@ -478,7 +493,7 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
 </section>
 
 <!-- 19 THREE DRUGS -->
-<section class="slide" id="s24" data-section="Part 2 · Search data in drug safety">
+<section class="slide" id="s25" data-section="Part 2 · Search data in drug safety">
   <div class="kicker">Part 2 · Search data in drug safety</div>
   <h2>One method, four drugs</h2>
   <table class="t" style="margin-top:6px">
@@ -494,7 +509,7 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
   <div class="notes">This table is the summary of the PhD: the same two-domain method, applied to four drugs in three studies. In each study with controls, the ranking was the same in both domains: clonazepam first, the index drug next, the negative control last (2021 paper: clonazepam, then pregabalin and gabapentin, then levetiracetam). Each signal is a hypothesis for a regulator, not a proven risk. The gabapentinoid study repeated the design with another negative control, levetiracetam, and a longer period. In the United Kingdom, pregabalin and gabapentin became Class C controlled drugs in April 2019. The quetiapine analysis came from the thesis.</div>
 </section>
 <!-- 21 LIMITS -->
-<section class="slide" id="s25" data-section="Part 2 · Search data in drug safety">
+<section class="slide" id="s26" data-section="Part 2 · Search data in drug safety">
   <div class="kicker">Part 2 · Search data in drug safety</div>
   <h2>What the thesis could not show</h2>
   <div class="grid3" style="margin-top:16px">
@@ -508,7 +523,7 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
 </section>
 
 <!-- 22 PART 3 -->
-<section class="slide dark" id="s26" data-section="Part 3 · What is happening today">
+<section class="slide dark" id="s27" data-section="Part 3 · What is happening today">
   <div style="margin-top:150px">
     <div class="kicker">Part 3</div>
     <h1>What is happening today</h1>
@@ -518,7 +533,7 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
 </section>
 
 <!-- 23 MODELS -->
-<section class="slide" id="s27" data-section="Part 3 · What is happening today">
+<section class="slide" id="s28" data-section="Part 3 · What is happening today">
   <div class="kicker">Part 3 · Models</div>
   <h2>From word counts to language models</h2>
   <div class="tl" style="margin-top:10px;max-width:1380px">
@@ -533,7 +548,7 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
 </section>
 
 <!-- 24 SMM4H -->
-<section class="slide" id="s28" data-section="Part 3 · Models">
+<section class="slide" id="s29" data-section="Part 3 · Models">
   <div class="kicker">Part 3 · Models</div>
   <h2>The task is still hard</h2>
   <div style="display:grid;grid-template-columns:1fr 620px;gap:56px;align-items:center">
@@ -549,7 +564,7 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
 </section>
 
 <!-- 25 REVIEWS -->
-<section class="slide" id="s29" data-section="Part 3 · Evidence">
+<section class="slide" id="s30" data-section="Part 3 · Evidence">
   <div class="kicker">Part 3 · Evidence</div>
   <h2>Reviews agree: an adjunct, not a replacement</h2>
   <div class="grid3" style="margin-top:16px">
@@ -562,7 +577,7 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
 </section>
 
 <!-- 26 GLP1 -->
-<section class="slide" id="s30" data-section="Part 3 · Evidence">
+<section class="slide" id="s31" data-section="Part 3 · Evidence">
   <div class="kicker">Part 3 · Evidence</div>
   <h2>Example: GLP-1 drugs on Reddit</h2>
   <div class="grid3" style="margin-top:10px">
@@ -577,7 +592,7 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
 </section>
 
 <!-- 27 PLATFORM -->
-<section class="slide" id="s31" data-section="Part 3 · Platforms">
+<section class="slide" id="s32" data-section="Part 3 · Platforms">
   <div class="kicker">Part 3 · Platforms</div>
   <h2>2023: the platform closed its door</h2>
   <div class="grid3" style="margin-top:10px">
@@ -592,7 +607,7 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
 </section>
 
 <!-- 28 REGULATORS -->
-<section class="slide" id="s32" data-section="Part 3 · Regulators">
+<section class="slide" id="s33" data-section="Part 3 · Regulators">
   <div class="kicker">Part 3 · Regulators</div>
   <h2>Regulators moved too</h2>
   <div class="grid2" style="margin-top:10px;gap:40px">
@@ -612,7 +627,7 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
 </section>
 
 <!-- 29 LAW -->
-<section class="slide" id="s33" data-section="Part 3 · Regulators">
+<section class="slide" id="s34" data-section="Part 3 · Regulators">
   <div class="kicker">Part 3 · Regulators</div>
   <h2>Europe: rules for AI and for health data</h2>
   <div class="tl" style="margin-top:6px;max-width:1400px">
@@ -627,7 +642,7 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
 </section>
 
 <!-- 30 TRAPS -->
-<section class="slide" id="s34" data-section="Part 3 · What is happening today">
+<section class="slide" id="s35" data-section="Part 3 · What is happening today">
   <div class="kicker">Part 3 · What is happening today</div>
   <h2>Six traps</h2>
   <div class="grid32" style="margin-top:12px">
@@ -643,7 +658,7 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
 </section>
 
 <!-- 31 ETHICS -->
-<section class="slide" id="s35" data-section="Part 3 · What is happening today">
+<section class="slide" id="s36" data-section="Part 3 · What is happening today">
   <div class="kicker">Part 3 · What is happening today</div>
   <h2>Ethics: public is not the same as free to use</h2>
   <div class="grid32" style="margin-top:12px">
@@ -659,7 +674,7 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
 </section>
 
 <!-- 32 TAKE HOME -->
-<section class="slide dark" id="s36" data-section="Take-home messages">
+<section class="slide dark" id="s37" data-section="Take-home messages">
   <div class="kicker">Take-home messages</div>
   <h2 style="color:#fff">Five messages</h2>
   <ol style="font-size:28px;line-height:1.5;color:#e2e8f0;max-width:1300px">
@@ -673,7 +688,7 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
 </section>
 
 <!-- 33 SOURCES 1 -->
-<section class="slide" id="s37" data-section="Sources">
+<section class="slide" id="s38" data-section="Sources">
   <div class="kicker">Sources · 1 of 2</div>
   <h2 style="font-size:38px">Our studies, foundations, databases and regulators</h2>
   <div class="grid2 refs in" style="gap:44px;font-size:16px;line-height:1.32;color:#334155">
@@ -690,7 +705,7 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
 </section>
 
 <!-- 34 SOURCES 2 -->
-<section class="slide" id="s38" data-section="Sources">
+<section class="slide" id="s39" data-section="Sources">
   <div class="kicker">Sources · 2 of 2</div>
   <h2 style="font-size:38px">Models, reviews, examples and platforms</h2>
   <div class="grid2 refs in" style="gap:44px;font-size:16px;line-height:1.32;color:#334155">
@@ -708,7 +723,7 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
 </section>
 
 <!-- 35 THANKS -->
-<section class="slide dark" id="s39" data-section="Thank you">
+<section class="slide dark" id="s40" data-section="Thank you">
   <div style="margin-top:170px">
     <h1 style="color:#fff">Thank you.</h1>
     <p class="lead" style="max-width:1000px">Questions are welcome.</p>

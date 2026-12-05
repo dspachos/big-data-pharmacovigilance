@@ -11,7 +11,7 @@ A lecture for the School of Medicine of the Aristotle University of Thessaloniki
 lecture must be in English and state of the art.
 
 The old lecture is `Big Data - D.Spachos.pdf` (42 slides, Google Slides, 2020).
-The new lecture is `big-data-pharmacovigilance.html` (39 slides, version 3).
+The new lecture is `big-data-pharmacovigilance.html` (40 slides, version 3).
 It keeps the PhD results of the old lecture and adds the field from 2020 to
 2026.
 
@@ -100,32 +100,33 @@ Terms already defined, in order of the deck:
 | 4 | H1N1, CDC, ILINet, FluView |
 | 9 | r, the Pearson correlation |
 | 12 | big data (quote), FDA, VigiBase |
-| 15 | FAERS |
-| 17 | ROR, signal |
-| 18 | p, the p-value |
-| 22, 28 | MedDRA |
-| 24 | Google score, correlation (the columns of the table) |
-| 27 | BERT, RoBERTa, GPT-4, F1 |
-| 28 | SMM4H |
-| 30 | GLP-1, AI |
-| 31 | API |
-| 32 | EMA, EudraVigilance, AEMS, InfoViP |
-| 33 | EU, AI Act |
+| 15 | NaSSA |
+| 16 | FAERS |
+| 18 | ROR, signal |
+| 19 | p, the p-value |
+| 23, 29 | MedDRA |
+| 25 | Google score, correlation (the columns of the table) |
+| 28 | BERT, RoBERTa, GPT-4, F1 |
+| 29 | SMM4H |
+| 31 | GLP-1, AI |
+| 32 | API |
+| 33 | EMA, EudraVigilance, AEMS, InfoViP |
+| 34 | EU, AI Act |
 
 When a new slide brings a new term, add a band and add the term here.
 - **Facts come from sources read in the session.** The Part 3 facts were
   researched on 2 December 2026. Re-check the fast-moving items (FDA, EMA, EU
   law, X API prices) before a later delivery.
 
-## Structure of the deck (39 slides)
+## Structure of the deck (40 slides)
 
 | Slides | Content |
 |---|---|
 | 1 | Title |
 | 2–12 | Part 1, The Google Flu case: opener, the 2009 spread map (animated, dots sized by the cases of each state), the CDC and its tracking (pipeline diagram), the problems, the change of axis (lead-time diagram), what Google did, the Nature 2009 figure, the missed first wave of 2009, the 2014 failure, three lessons (with three pictograms), big data in three dimensions |
-| 13–25 | Part 2, Search data in drug safety: opener, 94% under-reporting, design diagram, method 1 (search analytics), method 2 (ROR), results (popularity, words, forest plot, two line charts from real data, scatter), four-drug table, limits (with the signal process diagram) |
-| 26–35 | Part 3, What is happening today: opener, models timeline, SMM4H ladder, reviews, GLP-1 example, X API 2023, regulators, EU law, six traps, ethics |
-| 36–39 | Five messages, sources (2 slides), thanks |
+| 13–26 | Part 2, Search data in drug safety: opener, 94% under-reporting, mirtazapine overview, design diagram, method 1 (search analytics), method 2 (ROR), results (popularity, words, forest plot, two line charts from real data, scatter), four-drug table, limits (with the signal process diagram) |
+| 27–36 | Part 3, What is happening today: opener, models timeline, SMM4H ladder, reviews, GLP-1 example, X API 2023, regulators, EU law, six traps, ethics |
+| 37–40 | Five messages, sources (2 slides), thanks |
 
 Timing: about 45 minutes. The speaker notes carry the detail.
 
@@ -173,7 +174,7 @@ Order of the code:
 3. Chart functions: `hbar`, `grouped`, `forest`, `lines`, `scatter`, `waffle`,
    `timeline` (the day-axis diagrams of slides 4 and 6; `opts.H` sets the
    height), `map2009` (the spread map of slide 3), `lessons` (the pictograms
-   of slide 11), `limits` (the signal process of slide 25).
+   of slide 11), `limits` (the signal process of slide 26).
 4. One call per chart container: `c-map`, `c-cdc`, `c-lead`, `c-waffle`,
    `c-sps`, `c-freq`, `c-forest`, `c-lines-google`, `c-lines-faers`, `c-scatter`,
    `c-ladder`, `c-lessons`, `c-limits`.
@@ -284,7 +285,7 @@ Run these checks after every change.
 - A PDF export and a PPTX version may be requested. For PDF, press P in the
   browser (landscape, no margins, background graphics on).
 - Slide 11 names the first pictogram "the regulator's report database", not
-  FAERS, because slide 11 comes before the FAERS definition on slide 15. The
+  FAERS, because slide 11 comes before the FAERS definition on slide 16. The
   owner can ask for the name.
 - The dot sizes on slide 3 come from the CDC table of 24 July 2009. The CDC
   writes that state health departments reported different totals; the map
